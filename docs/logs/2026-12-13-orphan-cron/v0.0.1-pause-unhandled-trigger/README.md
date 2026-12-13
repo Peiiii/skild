@@ -23,4 +23,8 @@ The broken task did not run before this change. Restoring the old schedule alone
 This changes only triggers and documentation, not Worker TypeScript or the uploaded application version. The initial checkout dependencies were incomplete; the attempted build failed on missing esbuild 0.27.2 native package. A frozen, ignore-scripts dependency repair was stopped after its last package stalled. Application build is therefore not a release gate for this trigger-only change; no compiled artifact is uploaded. Config parsing, lint, typecheck, exact trigger readback, retained deployment identity and real HTTP/cron-boundary checks cover the actual change. Unrelated CLI/core edits are excluded.
 
 ## Status
-Implemented; production trigger update and post-boundary verification pending.
+Production trigger removal applied and read back successfully at 22:54 Asia/Shanghai; production application deployment unchanged. Typecheck and lint passed. Public /health returned 200 with {ok:true} after the change. Main checkout and fresh remote main matched commit 649383d. Runtime verification remains pending until propagation and the next hourly boundary; early analytics returned delayed Cron errors, so control-plane success is not runtime acceptance.
+
+
+## Actual runtime acceptance
+At 23:03 Asia/Shanghai, fresh production analytics contained a successful HTTP invocation after the 23:00 boundary and no Cron invocation after that boundary. REST still returned an empty schedule. Delayed errors at 22:54–22:58 remain in the private operations evidence and were not treated as failed propagation after acceptance. Public health returned 200. This closes the registry orphan-trigger defect; the account owner's separately reported latest warning remains unclassified. No ongoing observer or new automation remains for this scoped repair.
