@@ -52,4 +52,7 @@ binding = "BUCKET"
 bucket_name = "skild-registry-artifacts"
 
 [triggers]
-crons = ["*/1 * * * *"] # Frequent discovery/metrics refresh
+# The deployed default Hono handler exports fetch only. A named scheduled export
+# is not a module scheduled handler; keep triggers empty until a bounded, tested
+# default scheduled handler is deployed. This prevents perpetual failed invocations.
+crons = []

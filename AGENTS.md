@@ -59,7 +59,7 @@
 - **smoke-no-local-repo-writes**：冒烟测试默认在非 local/非仓库目录环境执行；禁止将冒烟测试的安装/数据写入仓库目录或其子目录，需使用全局/隔离路径并在测试后清理。执行方式：优先 global scope 或临时目录；责任人：当次交付 owner。
 - **iteration-log-completeness**：`docs/logs/v*/README.md` 必须包含“迭代完成说明/功能说明/使用方式/测试验证/发布部署”，且测试部分需写明命令与观察点；如缺失必须补齐后才算阶段完成。执行方式：对照 `docs/logs/TEMPLATE.md` 逐项核对；责任人：当次交付 owner。
 - **reply-prefix-required**：所有对用户的回复必须以前缀`[我严格遵守规则]`开头（含本条指令当次起立即生效）；执行方式：所有输出前置该前缀；责任人：当前助手。
-- **no-self-commit-without-request**：除非用户明确要求，否则禁止擅自提交/推送代码。
+- **managed-task-sync**：沿用户已明确的全托管维护授权，完成适用检查与 Review 后精确提交本任务改动并普通推送；重新 fetch 核对主目录当前主线与远端同一提交。保护其它工作区改动，不夹带、不强推；后续明确暂停优先。
 - **use-chinese-when-communicating**：与用户交流时使用中文。
 - **complete-all-release-required**：当用户指令包含“完成所有/完成全部”，必须执行完整上线闭环与全流程验证；若无法执行必须明确阻塞原因并记录为未完成。执行方式：按 `docs/processes/npm-release-process.md` + 远程 migrations + 全量 deploy + 线上冒烟；责任人：当次交付 owner。
 - **all-release-means-all-updates**：当用户指令包含“发布所有/发布全部/发布全部更新”等表述时，默认发布本次变更涉及的所有组件（含前端、后端、npm 包、文档站点等）；如有组件未覆盖视为流程缺陷。执行方式：先枚举受影响组件并全部发布/部署；责任人：当次交付 owner。
